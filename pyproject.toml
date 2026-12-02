@@ -34,6 +34,8 @@ scripts.cf_arxiv_source = "competent_formatting.bin.arxiv_source:main"
 
 scripts.cf_flatten = "competent_formatting.bin.flatten:main"
 
+scripts.cf_glossary = "competent_formatting.bin.glossary:main"
+
 scripts.cf_jcp_source = "competent_formatting.bin.jcp_source:main"
 
 scripts.cf_macro_removal = "competent_formatting.bin.macro_removal:main"

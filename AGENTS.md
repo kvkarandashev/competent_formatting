@@ -288,6 +288,24 @@ a too-wide table is a legitimate thing to want. `--check` keeps nothing and gate
 `--replacements` defines `\newcommand`s for macros the table uses but the test document would
 not otherwise know (`--preamble_file` takes a whole file for the same purpose).
 
+## `glossary.py` — a glossary kept as JSON, rendered sorted (`cf_glossary`)
+
+A hand-written glossary drifts out of alphabetical order. `glossary.py` (stdlib only) reads a
+JSON list of `{"term": ..., "description": ..., "sort": ...}` objects in any order and writes one
+LaTeX list environment with the entries sorted. `term` and `description` are LaTeX source, written
+out as they are (so backslashes are doubled in the JSON). The sort key is the term without its
+markup, ignoring case (`sort_key`: `$K$, $K^\text{LR}$` sorts as `k, k^lr`); the optional `sort`
+string overrides it and is **required** for a term that is markup alone (`$\tau$`). Duplicate
+terms, unknown fields and missing fields raise `GlossaryError`.
+
+```bash
+cf_glossary glossary.json -o sections/glossary-entries.tex --options 'style=nextline,leftmargin=2em'
+```
+
+The output is `\input` where the glossary belongs. As a `cf_view` pre-compile hook it is
+regenerated on every recompile; a hook's working directory is the session directory (`.cf_view`)
+unless its `cwd` says otherwise, so paths in the command are relative to that.
+
 ## `processing/` — reading and rewriting LaTeX source
 
 Everything that treats a `.tex` file as *text to be rewritten* rather than a document to be
